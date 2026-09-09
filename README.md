@@ -1,19 +1,21 @@
+[日本語のREADMEはこちら (Japanese README)](README.JP.md)
+
 # Lunch Memo 🍱
 
-Lunch Memo は、日々のランチの予定や記録をシンプルかつスタイリッシュに管理できる Android アプリです。
-モダンな Material 3 デザインを採用し、スムーズな操作感でランチタイムを楽しく彩ります。
+Lunch Memo is a simple and stylish Android application for managing and recording your daily lunch plans.
+Built with modern Material 3 design, it brings fun and ease to your lunch time with smooth usability.
 
-## 主な機能 🌟
+## Key Features 🌟
 
-- **スマートな記録**: カレンダー形式のカードをスワイプして、ランチの内容を素早くメモ。
-- **お昼の通知**: 毎日12:00に、その日のランチメモを通知。今日何食べるんだっけ？を解消します。
-- **モダンなデザイン**: 
-  - Material 3 フル対応。
-  - スムーズなカードアニメーションとグラデーション背景。
-  - Android 13 以上の通知権限に完全対応。
-- **クリーンなデータ保持**: 過去のメモは自動的に整理され、アプリを常に軽量に保ちます。
+- **Smart Recording**: Swipe through calendar-style cards to quickly jot down your lunch plans.
+- **Lunch Notification**: Receive a daily notification at 12:00 PM with today's lunch memo so you never forget what you reserved or planned to eat.
+- **Modern Design**:
+  - Full Material 3 support.
+  - Smooth card animations and gradient backgrounds.
+  - Fully compatible with Android 13+ notification permissions.
+- **Clean Data Management**: Past memos are automatically cleaned up to keep the app lightweight.
 
-## 技術スタック 🛠️
+## Tech Stack 🛠️
 
 - **Language**: Kotlin
 - **UI**: Jetpack Compose (Material 3)
@@ -24,20 +26,20 @@ Lunch Memo は、日々のランチの予定や記録をシンプルかつスタ
 - **Dependency Management**: Gradle Version Catalog (libs.versions.toml)
 - **Annotation Processing**: KSP (Kotlin Symbol Processing)
 
-## セットアップ 🚀
+## Setup 🚀
 
-1. Android Studio (Ladybug 以降推奨) でプロジェクトを開きます。
-2. プロジェクトを Gradle Sync します。
-3. Android デバイスまたはエミュレータで実行します。
+1. Open the project in Android Studio (Ladybug or later recommended).
+2. Sync the project with Gradle.
+3. Run on an Android device or emulator.
 
-## 更新履歴 📅
+## Changelog 📅
 
 ### [Lunch Memo 2.0] - 2026.07.01
-- **選択式入力の導入**: 自由入力に加え、あらかじめ登録したアイテムをタップして選択できる機能を追加。
-- **3コンポーネント構成**: メモを「選択」「数字」「文字」の3つの要素に分割。用途に合わせて自由にカスタマイズ可能に。
-- **設定画面の強化**: コンポーネントごとの入力モード切替や選択肢の編集機能を実装。
-- **内部改善**: データベースのマイグレーション(v4)と、設定保存のためのシリアライズ処理(GSON)を導入。
+- **Selection Input Introduced**: Added a feature to select pre-registered items by tapping, in addition to free text entry.
+- **3-Component Structure**: Divided memos into 3 customizable elements: "Selection", "Numeric", and "Text".
+- **Enhanced Settings Screen**: Implemented input mode switching and option editing for each component.
+- **Internal Improvements**: Introduced database migration (v4) and serialization (Gson) for settings persistence.
 
-## ライセンス 📝
+## License 📝
 
-このプロジェクトは MIT ライセンスの下で公開されています。
+This project is licensed under the MIT License.

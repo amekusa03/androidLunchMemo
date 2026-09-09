@@ -48,7 +48,7 @@ abstract class LunchMemoDatabase : RoomDatabase() {
                 )
                 
                 // Set default values for the new columns
-                val defaultConfig1 = ComponentConfig(ComponentType.SELECTION, listOf("Aランチ", "Bランチ", "Cランチ")).serialize()
+                val defaultConfig1 = ComponentConfig(ComponentType.SELECTION, listOf("Lunch A", "Lunch B", "Lunch C")).serialize()
                 val defaultConfig2 = ComponentConfig(ComponentType.NUMERIC, digitLimit = 2).serialize()
                 val defaultConfig3 = ComponentConfig(ComponentType.TEXT).serialize()
                 

@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">LunchMemo</string>
+    <string name="app_title">Lunch Memo 2</string>
+    <string name="settings_title">設定</string>
+    <string name="notification_time">通知時刻</string>
+    <string name="save_notification_time">通知時刻を保存</string>
+    <string name="component_title">要素 %1$d</string>
+    <string name="type_selection">選択</string>
+    <string name="type_numeric">数字</string>
+    <string name="type_text">文字</string>
+    <string name="options_label">選択肢 (カンマ区切り)</string>
+    <string name="digit_limit_label">桁数制限 (1-4): </string>
+    <string name="free_text_desc">自由な文字入力が可能です</string>
+    <string name="close">閉じる</string>
+    <string name="placeholder_numeric">%1$d桁の数字</string>
+    <string name="placeholder_text">メモを入力</string>
+    <string name="today">Today</string>
+    <string name="no_memo">メモなし</string>
+
+    <string name="notification_channel_name">ランチ通知</string>
+    <string name="notification_channel_desc">お昼のメニューをお知らせします</string>
+    <string name="notification_title_today">今日のランチ</string>
+    <string name="notification_title_memo">ランチメモ</string>
+</resources>

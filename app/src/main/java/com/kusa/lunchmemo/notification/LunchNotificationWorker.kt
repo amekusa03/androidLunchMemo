@@ -9,6 +9,7 @@ import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.kusa.lunchmemo.MainActivity
+import com.kusa.lunchmemo.R
 import com.kusa.lunchmemo.data.LunchMemoDatabase
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -43,10 +44,10 @@ class LunchNotificationWorker(
 
         val channel = NotificationChannel(
             channelId,
-            "ランチ通知",
+            applicationContext.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "お昼のメニューをお知らせします"
+            description = applicationContext.getString(R.string.notification_channel_desc)
         }
         notificationManager.createNotificationChannel(channel)
 
@@ -64,7 +65,7 @@ class LunchNotificationWorker(
 
         val notification = NotificationCompat.Builder(applicationContext, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("今日のランチ")
+            .setContentTitle(applicationContext.getString(R.string.notification_title_today))
             .setContentText(memoContent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent) // タップ時のIntentを設定

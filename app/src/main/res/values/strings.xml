@@ -1,3 +1,24 @@
 <resources>
     <string name="app_name">LunchMemo</string>
+    <string name="app_title">Lunch Memo 2</string>
+    <string name="settings_title">Settings</string>
+    <string name="notification_time">Notification Time</string>
+    <string name="save_notification_time">Save Notification Time</string>
+    <string name="component_title">Component %1$d</string>
+    <string name="type_selection">Selection</string>
+    <string name="type_numeric">Numeric</string>
+    <string name="type_text">Text</string>
+    <string name="options_label">Options (comma-separated)</string>
+    <string name="digit_limit_label">Digit limit (1–4): </string>
+    <string name="free_text_desc">Free text entry</string>
+    <string name="close">Close</string>
+    <string name="placeholder_numeric">%1$d-digit number</string>
+    <string name="placeholder_text">Enter memo</string>
+    <string name="today">Today</string>
+    <string name="no_memo">No memo</string>
+
+    <string name="notification_channel_name">Lunch Notifications</string>
+    <string name="notification_channel_desc">Notifies you of today\'s lunch menu</string>
+    <string name="notification_title_today">Today\'s Lunch</string>
+    <string name="notification_title_memo">Lunch Memo</string>
 </resources>

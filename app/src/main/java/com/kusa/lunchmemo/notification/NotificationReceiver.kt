@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.kusa.lunchmemo.MainActivity
+import com.kusa.lunchmemo.R
 import com.kusa.lunchmemo.data.LunchMemoDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -55,10 +56,10 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val channel = NotificationChannel(
             channelId,
-            "ランチ通知",
+            context.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "ランチメモの通知チャンネル"
+            description = context.getString(R.string.notification_channel_desc)
         }
         notificationManager.createNotificationChannel(channel)
 
@@ -74,7 +75,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("ランチメモ")
+            .setContentTitle(context.getString(R.string.notification_title_memo))
             .setContentText(memoContent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent)

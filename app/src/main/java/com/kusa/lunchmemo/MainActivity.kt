@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -163,7 +164,7 @@ fun LunchMemoScreen(
                         Text("🍱", fontSize = 24.sp)
                         Spacer(modifier = Modifier.size(8.dp))
                         Text(
-                            "Lunch Memo 2",
+                            stringResource(R.string.app_title),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 letterSpacing = 1.sp
@@ -257,14 +258,14 @@ fun SettingsDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    "設定",
+                    stringResource(R.string.settings_title),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(bottom = 20.dp)
                 )
 
                 // 通知時刻
                 Text(
-                    "通知時刻",
+                    stringResource(R.string.notification_time),
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier
                         .align(Alignment.Start)
@@ -276,7 +277,7 @@ fun SettingsDialog(
                     onClick = { onTimeSelected(timePickerState.hour, timePickerState.minute) },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
                 ) {
-                    Text("通知時刻を保存")
+                    Text(stringResource(R.string.save_notification_time))
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
@@ -291,7 +292,7 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
-                    Text("閉じる")
+                    Text(stringResource(R.string.close))
                 }
             }
         }
@@ -306,7 +307,7 @@ fun ComponentSettingSection(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            "要素 $index",
+            stringResource(R.string.component_title, index),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary
         )
@@ -319,9 +320,9 @@ fun ComponentSettingSection(
                         onClick = { onUpdate(index, config.copy(type = type)) }
                     )
                     Text(text = when(type) {
-                        ComponentType.SELECTION -> "選択"
-                        ComponentType.NUMERIC -> "数字"
-                        ComponentType.TEXT -> "文字"
+                        ComponentType.SELECTION -> stringResource(R.string.type_selection)
+                        ComponentType.NUMERIC -> stringResource(R.string.type_numeric)
+                        ComponentType.TEXT -> stringResource(R.string.type_text)
                     }, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -337,14 +338,14 @@ fun ComponentSettingSection(
                         val newOptions = it.split(",").map { s -> s.trim() }.filter { s -> s.isNotEmpty() }
                         onUpdate(index, config.copy(options = newOptions))
                     },
-                    label = { Text("選択肢 (カンマ区切り)") },
+                    label = { Text(stringResource(R.string.options_label)) },
                     modifier = Modifier.fillMaxWidth(),
                     textStyle = MaterialTheme.typography.bodySmall
                 )
             }
             ComponentType.NUMERIC -> {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("桁数制限 (1-4): ", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.digit_limit_label), style = MaterialTheme.typography.bodySmall)
                     (1..4).forEach { digit ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(
@@ -357,7 +358,7 @@ fun ComponentSettingSection(
                 }
             }
             ComponentType.TEXT -> {
-                Text("自由な文字入力が可能です", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.free_text_desc), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -487,7 +488,7 @@ fun LunchMemoCard(
                 if (isToday) {
                     SuggestionChip(
                         onClick = { },
-                        label = { Text("Today", fontWeight = FontWeight.Bold) },
+                        label = { Text(stringResource(R.string.today), fontWeight = FontWeight.Bold) },
                         colors = SuggestionChipDefaults.suggestionChipColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             labelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -519,7 +520,7 @@ fun LunchMemoCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = memo.ifEmpty { "No memo" },
+                            text = memo.ifEmpty { stringResource(R.string.no_memo) },
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontStyle = if (memo.isEmpty()) FontStyle.Italic else FontStyle.Normal,
                                 color = if (memo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) 
@@ -545,7 +546,7 @@ fun ComponentInput(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            "要素 $index",
+            stringResource(R.string.component_title, index),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
         )
@@ -575,7 +576,7 @@ fun ComponentInput(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    placeholder = { Text("${config.digitLimit}桁の数字") },
+                    placeholder = { Text(stringResource(R.string.placeholder_numeric, config.digitLimit)) },
                     singleLine = true
                 )
             }
@@ -584,7 +585,7 @@ fun ComponentInput(
                     value = value,
                     onValueChange = { onValueChange(it) },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("メモを入力") }
+                    placeholder = { Text(stringResource(R.string.placeholder_text)) }
                 )
             }
         }
