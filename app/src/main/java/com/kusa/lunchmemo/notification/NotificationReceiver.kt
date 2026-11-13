@@ -40,7 +40,8 @@ class NotificationReceiver : BroadcastReceiver() {
                         val memos = dao.getAllMemos().first()
                         val todayMemo = memos.find { it.date == today }?.memo
                         if (!todayMemo.isNullOrBlank()) {
-                            showNotification(context, todayMemo)
+                            val displayContent = todayMemo.replace("\t", " ").replace("|", " ").trim()
+                            showNotification(context, displayContent)
                         }
                     }
                 } finally {

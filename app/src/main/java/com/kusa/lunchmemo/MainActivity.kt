@@ -418,20 +418,62 @@ fun LunchMemoCard(
     val config2 = ComponentConfig.deserialize(settings?.component2ConfigJson ?: "")
     val config3 = ComponentConfig.deserialize(settings?.component3ConfigJson ?: "")
 
-    // Parse existing memo into parts (very basic parsing: split by space)
-    // In a real app, you might want to save these parts separately in the DB.
-    // For now, we assume the format is "Part1 Part2 Part3"
-    val parts = remember(memo) { 
-        val p = memo.split(" ")
+    val parts = remember(memo, config1, config2, config3) {
+        val list = when {
+            memo.contains("\t") -> memo.split("\t")
+            memo.contains("|") -> memo.split("|")
+            else -> {
+                var rem = memo
+                var p1 = ""
+                if (config1.type == ComponentType.SELECTION && config1.options.isNotEmpty()) {
+                    val matchedOption = config1.options.firstOrNull { rem.startsWith(it) }
+                    if (matchedOption != null) {
+                        p1 = matchedOption
+                        rem = rem.removePrefix(matchedOption).trimStart()
+                    }
+                }
+                if (p1.isEmpty() && rem.isNotEmpty()) {
+                    val spaceIdx = rem.indexOf(' ')
+                    if (spaceIdx != -1) {
+                        p1 = rem.substring(0, spaceIdx)
+                        rem = rem.substring(spaceIdx + 1).trimStart()
+                    } else {
+                        p1 = rem
+                        rem = ""
+                    }
+                }
+
+                var p2 = ""
+                if (config2.type == ComponentType.NUMERIC) {
+                    val numericMatch = Regex("^\\d+").find(rem)
+                    if (numericMatch != null) {
+                        p2 = numericMatch.value
+                        rem = rem.removePrefix(p2).trimStart()
+                    }
+                }
+                if (p2.isEmpty() && rem.isNotEmpty()) {
+                    val spaceIdx = rem.indexOf(' ')
+                    if (spaceIdx != -1) {
+                        p2 = rem.substring(0, spaceIdx)
+                        rem = rem.substring(spaceIdx + 1).trimStart()
+                    } else {
+                        p2 = rem
+                        rem = ""
+                    }
+                }
+                val p3 = rem
+                listOf(p1, p2, p3)
+            }
+        }
         mutableStateListOf(
-            if (p.isNotEmpty()) p[0] else "",
-            if (p.size > 1) p[1] else "",
-            if (p.size > 2) p.subList(2, p.size).joinToString(" ") else ""
+            if (list.isNotEmpty()) list[0] else "",
+            if (list.size > 1) list[1] else "",
+            if (list.size > 2) list.subList(2, list.size).joinToString(" ") else ""
         )
     }
 
     fun updateMemo() {
-        onMemoChange(parts.joinToString(" ").trim())
+        onMemoChange(parts.joinToString("\t").trim())
     }
 
     val isToday = date == LocalDate.now()
@@ -519,11 +561,12 @@ fun LunchMemoCard(
                         modifier = Modifier.fillMaxSize().padding(16.dp),
                         contentAlignment = Alignment.Center
                     ) {
+                        val displayMemo = memo.replace("\t", " ").replace("|", " ").trim()
                         Text(
-                            text = memo.ifEmpty { stringResource(R.string.no_memo) },
+                            text = displayMemo.ifEmpty { stringResource(R.string.no_memo) },
                             style = MaterialTheme.typography.headlineSmall.copy(
-                                fontStyle = if (memo.isEmpty()) FontStyle.Italic else FontStyle.Normal,
-                                color = if (memo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) 
+                                fontStyle = if (displayMemo.isEmpty()) FontStyle.Italic else FontStyle.Normal,
+                                color = if (displayMemo.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) 
                                         else MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.Light
                             ),
@@ -569,9 +612,13 @@ fun ComponentInput(
             ComponentType.NUMERIC -> {
                 OutlinedTextField(
                     value = value,
-                    onValueChange = { 
-                        if (it.length <= config.digitLimit && it.all { c -> c.isDigit() }) {
-                            onValueChange(it)
+                    onValueChange = { input ->
+                        val normalized = input.map { c ->
+                            if (c in '０'..'９') '0' + (c - '０') else c
+                        }.joinToString("")
+                        val filtered = normalized.filter { it.isDigit() }
+                        if (filtered.length <= config.digitLimit) {
+                            onValueChange(filtered)
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),

@@ -32,7 +32,8 @@ class LunchNotificationWorker(
         val todayMemo = memos.find { it.date == today }?.memo
 
         if (!todayMemo.isNullOrBlank()) {
-            showNotification(todayMemo)
+            val displayContent = todayMemo.replace("\t", " ").replace("|", " ").trim()
+            showNotification(displayContent)
         }
 
         return Result.success()
