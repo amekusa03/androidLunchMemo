@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [LunchMemoEntity::class, AppSettingsEntity::class], version = 4)
+@Database(entities = [LunchMemoEntity::class, AppSettingsEntity::class], version = 5)
 abstract class LunchMemoDatabase : RoomDatabase() {
     abstract fun lunchMemoDao(): LunchMemoDao
 
@@ -58,6 +58,14 @@ abstract class LunchMemoDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "ALTER TABLE `app_settings` ADD COLUMN `themeStyle` TEXT NOT NULL DEFAULT 'DEFAULT'"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): LunchMemoDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -65,7 +73,7 @@ abstract class LunchMemoDatabase : RoomDatabase() {
                     LunchMemoDatabase::class.java,
                     "lunch_memo_database"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                 INSTANCE = instance
                 instance

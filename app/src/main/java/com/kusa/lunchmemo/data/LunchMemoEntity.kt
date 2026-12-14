@@ -36,5 +36,6 @@ data class AppSettingsEntity(
     val alphanumericOnly: Boolean = false,
     val component1ConfigJson: String = ComponentConfig(ComponentType.SELECTION, listOf("Lunch A", "Lunch B", "Lunch C")).serialize(),
     val component2ConfigJson: String = ComponentConfig(ComponentType.NUMERIC, digitLimit = 2).serialize(),
-    val component3ConfigJson: String = ComponentConfig(ComponentType.TEXT).serialize()
+    val component3ConfigJson: String = ComponentConfig(ComponentType.TEXT).serialize(),
+    val themeStyle: String = "DEFAULT"
 )

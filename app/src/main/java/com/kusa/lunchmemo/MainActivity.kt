@@ -87,6 +87,9 @@ import com.kusa.lunchmemo.data.ComponentType
 import com.kusa.lunchmemo.data.LunchMemoViewModel
 import com.kusa.lunchmemo.notification.NotificationScheduler
 import com.kusa.lunchmemo.ui.theme.LunchMemoTheme
+import com.kusa.lunchmemo.ui.theme.getThemeCardShape
+import com.kusa.lunchmemo.ui.theme.getThemeGradient
+import com.kusa.lunchmemo.ui.theme.getThemeHeaderEmoji
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -97,7 +100,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LunchMemoTheme {
+            val viewModel: LunchMemoViewModel = viewModel()
+            val settings by viewModel.settings.collectAsState()
+            val themeStyle = settings?.themeStyle ?: "DEFAULT"
+
+            LunchMemoTheme(themeStyle = themeStyle) {
                 val context = LocalContext.current
                 val viewModel: LunchMemoViewModel = viewModel()
                 val settings by viewModel.settings.collectAsState()
@@ -150,6 +157,7 @@ fun LunchMemoScreen(
     val settings by viewModel.settings.collectAsState()
     var showTimePicker by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val currentTheme = settings?.themeStyle ?: "DEFAULT"
 
     LaunchedEffect(Unit) {
         viewModel.cleanOldMemos()
@@ -161,7 +169,7 @@ fun LunchMemoScreen(
             CenterAlignedTopAppBar(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("🍱", fontSize = 24.sp)
+                        Text(getThemeHeaderEmoji(currentTheme), fontSize = 24.sp)
                         Spacer(modifier = Modifier.size(8.dp))
                         Text(
                             stringResource(R.string.app_title),
@@ -195,6 +203,9 @@ fun LunchMemoScreen(
                 onAlphanumericToggle = { enabled ->
                     viewModel.updateAlphanumericOnly(enabled)
                 },
+                onThemeSelected = { style ->
+                    viewModel.updateThemeStyle(style)
+                },
                 onComponentUpdate = { index, config ->
                     viewModel.updateComponentConfig(index, config)
                 }
@@ -206,10 +217,7 @@ fun LunchMemoScreen(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.surface,
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f)
-                        )
+                        colors = getThemeGradient(currentTheme)
                     )
                 )
                 .padding(innerPadding)
@@ -223,13 +231,14 @@ fun LunchMemoScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsDialog(
     settings: AppSettingsEntity,
     onDismiss: () -> Unit,
     onTimeSelected: (Int, Int) -> Unit,
     onAlphanumericToggle: (Boolean) -> Unit,
+    onThemeSelected: (String) -> Unit,
     onComponentUpdate: (Int, ComponentConfig) -> Unit
 ) {
     val timePickerState = rememberTimePickerState(
@@ -278,6 +287,37 @@ fun SettingsDialog(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
                 ) {
                     Text(stringResource(R.string.save_notification_time))
+                }
+
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+
+                // デザインテーマ選択
+                Text(
+                    stringResource(R.string.theme_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier
+                        .align(Alignment.Start)
+                        .padding(bottom = 8.dp)
+                )
+                
+                val themes = listOf(
+                    "DEFAULT" to stringResource(R.string.theme_default),
+                    "CUTE" to stringResource(R.string.theme_cute),
+                    "CAFE" to stringResource(R.string.theme_cafe),
+                    "POP" to stringResource(R.string.theme_pop)
+                )
+
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    themes.forEach { (key, label) ->
+                        FilterChip(
+                            selected = settings.themeStyle == key,
+                            onClick = { onThemeSelected(key) },
+                            label = { Text(label, style = MaterialTheme.typography.bodySmall) }
+                        )
+                    }
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
@@ -488,11 +528,14 @@ fun LunchMemoCard(
         label = "color"
     )
 
+    val currentTheme = settings?.themeStyle ?: "DEFAULT"
+    val cardShape = getThemeCardShape(currentTheme)
+
     ElevatedCard(
         modifier = modifier
             .fillMaxWidth()
             .height(550.dp),
-        shape = RoundedCornerShape(32.dp),
+        shape = cardShape,
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = cardElevation),
         colors = CardDefaults.elevatedCardColors(containerColor = cardColor)
     ) {

@@ -44,6 +44,13 @@ class LunchMemoViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun updateThemeStyle(style: String) {
+        viewModelScope.launch {
+            val current = settings.value ?: AppSettingsEntity()
+            dao.saveSettings(current.copy(themeStyle = style))
+        }
+    }
+
     fun updateComponentConfig(index: Int, config: ComponentConfig) {
         viewModelScope.launch {
             val current = settings.value ?: AppSettingsEntity()

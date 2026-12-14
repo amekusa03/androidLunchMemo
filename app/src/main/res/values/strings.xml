@@ -17,6 +17,12 @@
     <string name="today">Today</string>
     <string name="no_memo">No memo</string>
 
+    <string name="theme_title">Design Theme</string>
+    <string name="theme_default">Simple (Default)</string>
+    <string name="theme_cute">Pastel Cute 🌸</string>
+    <string name="theme_cafe">Cafe Chic ☕</string>
+    <string name="theme_pop">Vivid Pop ✨</string>
+
     <string name="notification_channel_name">Lunch Notifications</string>
     <string name="notification_channel_desc">Notifies you of today\'s lunch menu</string>
     <string name="notification_title_today">Today\'s Lunch</string>

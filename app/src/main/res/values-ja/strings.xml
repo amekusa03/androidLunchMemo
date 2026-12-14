@@ -17,6 +17,12 @@
     <string name="today">Today</string>
     <string name="no_memo">メモなし</string>
 
+    <string name="theme_title">デザインテーマ</string>
+    <string name="theme_default">シンプル (デフォルト)</string>
+    <string name="theme_cute">パステル・キュート 🌸</string>
+    <string name="theme_cafe">カフェ・シック ☕</string>
+    <string name="theme_pop">ビビッド・ポップ ✨</string>
+
     <string name="notification_channel_name">ランチ通知</string>
     <string name="notification_channel_desc">お昼のメニューをお知らせします</string>
     <string name="notification_title_today">今日のランチ</string>
